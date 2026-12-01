@@ -2,6 +2,7 @@
 
 一个只有节拍器功能的 Android App。原生 Kotlin + Jetpack Compose，**无广告、无联网权限、完全离线**。
 
+[![Build APK](https://github.com/lingchen561/metronome/actions/workflows/build-apk.yml/badge.svg)](https://github.com/lingchen561/metronome/actions/workflows/build-apk.yml)
 ![platform](https://img.shields.io/badge/Android-8.0%2B-green)
 ![kotlin](https://img.shields.io/badge/Kotlin-2.0.21-blue)
 ![compose](https://img.shields.io/badge/Compose-Material%203-4285F4)
