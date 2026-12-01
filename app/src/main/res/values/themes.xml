@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      使用系统自带的 Material NoActionBar 主题，不引入 material 组件库，
+      省掉一个几百 KB 的依赖。界面全部由 Compose 绘制。
+    -->
+    <style name="Theme.Metronome" parent="android:Theme.Material.NoActionBar">
+        <!-- 与 Compose 背景色一致，冷启动不闪白 -->
+        <item name="android:windowBackground">@color/ink</item>
+        <!-- 系统栏透明，内容延伸到边缘（图标明暗由 MainActivity 的 enableEdgeToEdge 控制） -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

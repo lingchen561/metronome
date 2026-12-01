@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">节拍器</string>
+
+    <!-- 通知栏控制条 -->
+    <string name="notification_channel_name">节拍器运行状态</string>
+    <string name="notification_channel_desc">锁屏或切到后台时，通过常驻通知保持节拍器运行</string>
+    <string name="notification_title">节拍器运行中</string>
+    <string name="notification_text">%1$d BPM · 点击回到 App</string>
+    <string name="action_stop">停止</string>
+</resources>

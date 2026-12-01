@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 窗口底色，与 Compose 里的 Ink 保持一致，避免启动瞬间闪白 -->
+    <color name="ink">#FF0B0B0F</color>
+
+    <!-- 自适应图标背景层 -->
+    <color name="ic_launcher_background">#FF0B0B0F</color>
+</resources>

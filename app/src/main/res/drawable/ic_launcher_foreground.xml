@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  应用图标前景层（自适应图标）。
+  画布 108x108，中心 72x72 是安全区，图案不要超出这个范围，
+  否则会被不同厂商的图标形状（圆/方/水滴）裁掉。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 外圈圆环：evenOdd 填充，内圆自动挖空 -->
+    <path
+        android:fillColor="#FFFF3B30"
+        android:fillType="evenOdd"
+        android:pathData="M54,26 a28,28 0 1,0 0.01,0 Z M54,33 a21,21 0 1,1 -0.01,0 Z" />
+
+    <!-- 中心摆杆 -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFF5F5F7"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M54,44 L54,64" />
+
+    <!-- 中心圆点 -->
+    <path
+        android:fillColor="#FFF5F5F7"
+        android:pathData="M54,64 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+</vector>

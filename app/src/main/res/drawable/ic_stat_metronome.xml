@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  通知栏小图标。
+  必须是纯白色单色图形 —— 系统会把它当成蒙版，用系统配色重绘，
+  用彩色图会变成一个白方块。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- 顶部摆锤小球 -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12,2.2 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0" />
+
+    <!-- 杆身：上窄下宽的梯形，节拍器的经典剪影 -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M11.1,4.6 L12.9,4.6 L15.4,18.4 L8.6,18.4 Z" />
+
+    <!-- 底座 -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M7.6,19.4 L16.4,19.4 L16.4,21.4 L7.6,21.4 Z" />
+</vector>

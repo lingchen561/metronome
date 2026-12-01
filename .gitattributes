@@ -1,0 +1,20 @@
+# ============================================================
+# 统一换行符
+# Windows 默认用 CRLF，Linux CI 用 LF。
+# 不统一的话，以后提交的 gradlew 脚本在云端会报
+# "bad interpreter: /bin/sh^M"，很难排查。
+# ============================================================
+* text=auto eol=lf
+
+# Windows 批处理必须保留 CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# 二进制文件不做换行符转换
+*.jar binary
+*.jks binary
+*.keystore binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.apk binary

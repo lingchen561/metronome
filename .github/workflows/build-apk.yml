@@ -1,0 +1,73 @@
+# ============================================================
+# 云端自动编译 APK
+#
+# 怎么拿 APK：
+#   1. 仓库页面 → Actions 标签
+#   2. 点左侧 "Build APK" → 选最新一次运行
+#   3. 页面底部 Artifacts 区域下载 metronome-debug-apk
+#   4. 解压得到 app-debug.apk，传到手机安装
+# ============================================================
+name: Build APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # 【重要】必须指定 packages，不能用默认值。
+      # 默认值是 "tools platform-tools"，而 GitHub runner 升级到
+      # cmdline-tools 16.0 后，"tools" 包已被官方移除，
+      # 会直接报 "Warning: Failed to find package 'tools'" 然后失败。
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+
+      # 显式装编译需要的组件，避免 AGP 自动下载时偶尔卡住
+      - name: Install Android SDK components
+        run: |
+          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+          echo "--- 已安装的平台 ---"
+          sdkmanager --list_installed | grep -E "platforms|build-tools" || true
+
+      # 本项目是纯源码分发，没有 gradlew / gradle-wrapper.jar，
+      # 所以直接下载指定版本的 Gradle，行为完全确定，不依赖第三方 action
+      - name: Install Gradle 8.7
+        run: |
+          curl -fsSL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.7-bin.zip
+          unzip -q /tmp/gradle.zip -d /tmp
+          echo "/tmp/gradle-8.7/bin" >> "$GITHUB_PATH"
+          /tmp/gradle-8.7/bin/gradle --version
+
+      - name: Build debug APK
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      # 打印签名指纹，方便核对每次构建用的是不是同一份证书
+      # （签名不一致会导致手机无法覆盖安装）
+      - name: Verify APK signature
+        run: |
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          APKSIGNER=$(find "$SDK/build-tools" -name apksigner -type f | head -1)
+          echo "apksigner: $APKSIGNER"
+          "$APKSIGNER" verify --print-certs app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: metronome-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 90
