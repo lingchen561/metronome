@@ -15,6 +15,12 @@
 - 首次安装需在系统设置里允许「安装未知来源应用」
 - 未上架应用商店，不会自动更新；新版请回本页下载，覆盖安装即可
 
+<p align="center">
+  <img src="docs/screenshots/main.jpg" width="44%" alt="主界面" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="docs/screenshots/settings.jpg" width="44%" alt="设置面板" />
+</p>
+
 ## 功能
 
 **节拍控制**
